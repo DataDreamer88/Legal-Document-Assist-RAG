@@ -1,0 +1,10 @@
+pdfplumber
+indic-transliteration
+sentence-transformers
+transformers
+scikit-learn
+tqdm
+beautifulsoup4
+pandas
+numpy
+matplotlib

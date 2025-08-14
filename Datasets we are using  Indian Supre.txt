@@ -1,0 +1,86 @@
+Datasets we are using : Indian Supreme Court Judgments in csv format.
+
+Columns available : 
+diary_no
+Judgement_type
+case_no
+pet
+res
+pet_adv
+res_adv
+bench
+judgement_by
+judgment_dates
+temp_link
+language
+
+This is how they have accessed the pdf files.
+
+!pip install pdfplumber
+
+# This Python 3 environment comes with many helpful analytics libraries installed
+# It is defined by the kaggle/python Docker image: https://github.com/kaggle/docker-python
+# For example, here's several helpful packages to load
+import os
+import numpy as np # linear algebra
+import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)
+import pdfplumber
+import re
+from collections import Counter
+# Input data files are available in the read-only "../input/" directory
+# For example, running this (by clicking run or pressing Shift+Enter) will list all files under the input directory
+
+import os
+for dirname, _, filenames in os.walk('/kaggle/input'):
+    for filename in filenames:
+        print(os.path.join(dirname, filename))
+
+# You can write up to 20GB to the current directory (/kaggle/working/) that gets preserved as output when you create a version using "Save & Run All" 
+# You can also write temporary files to /kaggle/temp/, but they won't be saved outside of the current session
+
+(like this it downloaded the pdfs after this)
+/kaggle/input/indian-supreme-court-judgments/pdfs/42238-2019___supremecourt__2019__42238__42238_2019_5_1501_31171_Judgement_11-Nov-2021.pdf
+/kaggle/input/indian-supreme-court-judgments/pdfs/61687-1977___jonew__judis__5173.pdf
+/kaggle/input/indian-supreme-court-judgments/pdfs/77150-1996___jonew__judis__20390.pdf
+/kaggle/input/indian-supreme-court-judgments/pdfs/5879-1998___jonew__judis__21017.pdf
+
+(this is for kaggle, I am doing it locally on VS code)
+
+# Ruta a los datos
+data_path = "/kaggle/input/indian-supreme-court-judgments"
+
+# Leer el archivo CSV
+df = pd.read_csv(os.path.join(data_path, "judgments.csv"))
+
+# Mostrar las primeras filas del dataset
+df.head()
+
+# Ruta base donde están los PDFs
+base_path = '/kaggle/input/indian-supreme-court-judgments/pdfs'
+
+# Lista para almacenar las rutas completas de los PDFs
+pdf_files = []
+
+# Recorrer todos los subdirectorios y archivos
+for root, _, files in os.walk(base_path):
+    for file in files:
+        if file.endswith('.pdf'):  # Filtrar solo archivos PDF
+            pdf_files.append(os.path.join(root, file))
+
+# Mostrar la cantidad y algunos ejemplos de PDFs encontrados
+print(f"Total de archivos PDF encontrados: {len(pdf_files)}")
+
+base_path1 = pdf_files[30000] # Estamos cogiendo el pdf numero 100
+
+with pdfplumber.open(base_path1) as pdf:
+    page = pdf.pages[0] # Numero de la pagina a mostrar "0 = Primera pagina"
+    text = page.extract_text()
+    print(text)
+
+And so on...
+
+This is in some different language (by someone else code), But I want everything in hindi.
+
+Now Give me Cell wise code to run it on VS code with markdowns.
+
+Step by step explain me how to set file directories and fetch csv file, downloaded in the same folder as this .ipynb file
